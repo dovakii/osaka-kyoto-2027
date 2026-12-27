@@ -17,7 +17,9 @@
     $('#nextDay').disabled = current === 7;
     if (scroll) {
       const day = days[current - 1];
-      day.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      const bar=$('.date-bar'), tab=dateLinks[current-1];
+      bar.scrollLeft+=tab.getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-tab.offsetWidth)/2;
+      (allVisible ? day : bar).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       day.focus({preventScroll:true});
     }
   }
@@ -68,6 +70,7 @@
     const sum=base+state.shopping;
     $('#budgetTable').innerHTML='<tbody>'+costs.map(row=>'<tr><td>'+row[0]+'</td><td>'+money(row[i])+'</td></tr>').join('')+(state.shopping?'<tr><td>額外購物預算</td><td>'+money(state.shopping)+'</td></tr>':'')+'<tr><td>六人合計</td><td>'+money(sum)+'</td></tr></tbody>';
     $('#total').textContent=money(sum);
+    $('.trip-facts div:last-child strong').textContent=money(sum);
     $('#average').textContent='平均每人 '+money(Math.round(sum/6));
     $$('[data-budget]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.budget===state.budget)));
   }
